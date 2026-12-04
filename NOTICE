@@ -1,0 +1,17 @@
+UK procurement notice data
+
+The tools described in this repository return notices published on Contracts
+Finder and Find a Tender. Those notices are public sector information.
+
+Contains public sector information licensed under the Open Government
+Licence v3.0.
+
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+The Open Government Licence applies to that public-sector notice data. It
+does not license the text of this repository. The repository text is under
+the MIT licence in the LICENSE file.
+
+Companies House fields are returned only when a caller supplies their own
+Companies House API key. That enrichment is fetched under Companies House
+terms, separately from the Open Government Licence.

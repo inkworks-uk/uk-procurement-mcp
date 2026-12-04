@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.inkworks-uk/uk-procurement",
+  "title": "UK Contract Winners and Tender Radar",
+  "description": "UK contract awards and open or upcoming tenders from Contracts Finder and Find a Tender.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/inkworks-uk/uk-procurement-mcp",
+  "repository": {
+    "url": "https://github.com/inkworks-uk/uk-procurement-mcp",
+    "source": "github",
+    "id": "1483881264"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=zaphod-b/uk-contract-winners,zaphod-b/uk-tender-radar",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Apify API token as a Bearer token. Runs are billed to your Apify account.",
+          "placeholder": "Bearer <APIFY_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
