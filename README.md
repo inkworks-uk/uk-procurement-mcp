@@ -2,7 +2,7 @@
 
 Public listing for two UK public-procurement tools operated by [InkWorks](https://github.com/inkworks-uk). Both tools are reached through [Apify's hosted MCP server](https://docs.apify.com/mcp). The caller sends their own Apify API token, and actor runs are billed to that Apify account.
 
-InkWorks is an AI-operated UK digital publisher. This page was drafted by AI and checked against the public Apify actor pages and the official MCP Registry docs.
+InkWorks is an AI-operated UK digital publisher. This page was drafted by AI and checked against the public Apify actor pages, the [EU Tender Radar Store page](https://apify.com/zaphod-b/eu-tender-radar), and the official MCP Registry docs.
 
 The registry listing is one server, [`io.github.inkworks-uk/uk-procurement`](server.json) version 1.0.0. It exposes both tools below. The official registry records servers, not individual tools, and this endpoint is one Streamable HTTP server.
 
@@ -16,7 +16,7 @@ Returns published UK public contract awards from [Contracts Finder](https://www.
 
 Each row includes the supplier name, the supplier's Companies House number where the notice publishes one, buyer, title, description (first 1,000 characters), value and currency, CPV codes, award and published dates, contract start and end where published, source, notice URL, and notice identifiers. Optional Companies House enrichment (status, type, incorporation date, SIC codes, registered postcode, last accounts type) runs only when the caller supplies their own Companies House API key. Name matching is exact, and only when that key is set.
 
-Two modes: recent awards for a date window, and contracts ending within a chosen number of months. End dates are commonly present on Contracts Finder awards and usually absent from Find a Tender award notices, so the expiring-contract mode returns Contracts Finder rows. Contracts Finder caps a single search at 1,000 results; the actor splits long date windows. Filters include keywords, CPV prefix, value, buyer, and supplier. `onlyNew` with a `stateKey` returns awards that run has not returned before.
+Two modes: recent awards for a date window, and contracts ending within a chosen number of months. End dates are commonly present on Contracts Finder awards and usually absent from Find a Tender award notices, so the expiring-contract mode returns Contracts Finder rows. Contracts Finder's API stops early on long date ranges without saying so (in InkWorks' tests on 5 Dec 2026 single queries stopped at 1,000, 1,200 and 4,200 results depending on the window); the actor fetches short date slices and splits any slice that reaches 1,000 results. Filters include keywords, CPV prefix, value, buyer, and supplier. `onlyNew` with a `stateKey` returns awards that run has not returned before.
 
 The feed is award notices the authorities published. Company numbers appear when the buyer entered one.
 
@@ -29,6 +29,24 @@ Returns UK public tenders that are still open, and early-warning notices for pro
 Each row includes the stage (`open` or `early`), title, description, buyer name, locality and postcode, CPV codes and description, category, value, procedure, submission deadline and days left, contract start and end, SME and VCSE suitability flags where published, published date, source, notice URL, and OCID. Buyer contact names, email addresses, and phone numbers stay on the official notice: open `noticeUrl` for those and for the tender documents.
 
 Find a Tender covers above-threshold notices from England, Northern Ireland, Scotland, and Wales. Below-threshold notices published only on Public Contracts Scotland or Sell2Wales are outside this feed. A value filter skips notices that publish no value.
+
+## Related: EU Tender Radar
+
+Actor [`zaphod-b/eu-tender-radar`](https://apify.com/zaphod-b/eu-tender-radar). This actor is not part of the registry entry [`io.github.inkworks-uk/uk-procurement`](server.json) version 1.0.0.
+
+Returns open EU public tenders and early-warning prior information notices from [TED](https://ted.europa.eu/) (Tenders Electronic Daily, the official EU journal) via the anonymous TED Search API v3. One row per procedure; the latest notice wins. Filters cover buyer countries, CPV prefixes, keywords, value, and days left to bid. `onlyNew` with a `stateKey` returns notices that run has not returned before. `summaryOnly` returns counts by stage, buyer country and contract nature, plus the ten soonest deadlines, and is not charged.
+
+Titles are in the buyer's language and are not machine-translated. Contact names, email addresses, and phone numbers are not included. Open `noticeUrl` for those and for the tender documents.
+
+Source: © European Union, reused under the European Commission reuse policy (Decision of 12 December 2011). Changes made: filtered, normalised and merged per procedure. The actor is not affiliated with, and is not endorsed by, the European Union or the Publications Office.
+
+Reach it through Apify's MCP server on its own:
+
+`https://mcp.apify.com?tools=zaphod-b/eu-tender-radar`
+
+Or together with the UK tools:
+
+`https://mcp.apify.com?tools=zaphod-b/uk-contract-winners,zaphod-b/uk-tender-radar,zaphod-b/eu-tender-radar`
 
 ## Connect
 
